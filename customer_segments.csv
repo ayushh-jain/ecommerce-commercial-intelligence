@@ -1,0 +1,5 @@
+segment,customers,orders,gross_gbp,median_recency_days
+Lapsed occasional,1164,1481,572164.251,226.5
+Lapsed repeat,285,1207,463106.16000000003,139.0
+Recent occasional,1164,1682,784061.211,39.0
+Recent repeat,1725,14162,7092076.282,19.0
