@@ -5,7 +5,7 @@
 ## Business question
 Which reporting periods and markets drive net transaction value, and which identified customers could warrant retention-focused investigation?
 
-Independent, AI-assisted portfolio project using historical public transactions from a UK-based online retailer. It is not data from my own business or a previous employer and no commercial uplift is claimed.
+This case study uses publicly available transaction records from a UK online retailer. The analysis describes historical performance and makes no claim of commercial uplift.
 
 ![Sales trends and customer segments](overview.png)
 
@@ -49,4 +49,4 @@ Grain = one original invoice line, then month × country. Positive-quantity, pos
 Customer segments use identified positive-quantity sales only: reference date 2011-12-10, recent ≤90 days, repeat ≥3 distinct sales invoices. Gross value is not customer net value; the snapshot does not track journeys over time. Aggregated segments contain no customer IDs.
 
 ## Source and limitations
-Chen, D. (2015), [Online Retail](https://archive.ics.uci.edu/dataset/352/online%2Bretail), UCI Machine Learning Repository, DOI [10.24432/C5BW33](https://doi.org/10.24432/C5BW33), CC BY 4.0. Observations 1 December 2010–9 December 2011; accessed 22 December 2026. This repository includes derived aggregates only. Historic data, no cost/marketing attribution or linked return references; financial values are transaction-line proxies, not audited revenue. The missing-ID population limits customer insights. No causal inference. AI assistance used for implementation; review code and findings before interview use.
+Chen, D. (2015), [Online Retail](https://archive.ics.uci.edu/dataset/352/online%2Bretail), UCI Machine Learning Repository, DOI [10.24432/C5BW33](https://doi.org/10.24432/C5BW33), CC BY 4.0. Observations 1 December 2010–9 December 2011; accessed 22 December 2026. This repository includes derived aggregates only. Historic data, no cost/marketing attribution or linked return references; financial values are transaction-line proxies, not audited revenue. The missing-ID population limits customer insights. No causal inference.
