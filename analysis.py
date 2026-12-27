@@ -6,7 +6,6 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from dashboard_builder import build_dashboard
 ROOT=Path(__file__).resolve().parent
 SOURCE="https://archive.ics.uci.edu/static/public/352/online+retail.zip"
 
@@ -66,8 +65,6 @@ def main(raw_dir):
     ax[0].set_ylabel("GBP millions");ax[0].legend();ax[0].set_title("Monthly value (Dec 2011 is partial)")
     s=seg.sort_values("customers");ax[1].barh(s.segment,s.customers,color="#1d607d");ax[1].set_title("Identified purchasing customers");ax[1].set_xlabel("Customer count")
     fig.savefig(ROOT/"overview.png",dpi=150);plt.close(fig)
-    fields=[{"key":k,"label":l,**({"format":"currency"} if k.endswith("_gbp") else {"format":"pct"} if k.endswith("_pct") else {})} for k,l in [("country","Country"),("gross_gbp","Gross sales"),("returns_gbp","Negative-line value"),("net_gbp","Net value"),("sales_orders","Sales invoices"),("aov_gbp","Gross invoice value"),("returns_pct","Negative / gross %")]]
-    build_dashboard(ROOT/"dashboard.html",title="Commercial performance",subtitle="UCI UK online retailer · historical transaction lines · December 2011 is partial · GBP",data=df.to_dict("records"),filter_field="month",label_field="country",value_field="net_gbp",value_label="Net transaction value",cards=[{"label":"Gross value","key":"gross_gbp","format":"currency"},{"label":"Net value","key":"net_gbp","format":"currency"},{"label":"Sales invoices","key":"sales_orders"},{"label":"Negative-line / gross value","key":"returns_gbp","den":"gross_gbp","mode":"ratio","format":"pct"}],fields=fields)
     print(json.dumps(audit,indent=2));print(m.to_string(index=False));print(seg.to_string(index=False));print("TOTAL",df[["gross_gbp","returns_gbp","net_gbp","sales_orders"]].sum().to_dict())
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--raw-dir",type=Path,default=ROOT/"raw");main(p.parse_args().raw_dir)

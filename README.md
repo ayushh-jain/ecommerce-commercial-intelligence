@@ -1,6 +1,8 @@
 # E-commerce Commercial Intelligence
 
-**Portfolio case study · commercial analytics · Python, SQL, customer segmentation and BI design**
+**Portfolio case study · commercial analytics · Python, SQL, customer segmentation and Power BI**
+
+[Power BI report](RetailPerformance.pbit) · [SQL reporting views](report.sql) · [Model guide](BI_model.md)
 
 ## Business question
 Which reporting periods and markets drive net transaction value, and which identified customers could warrant retention-focused investigation?
@@ -25,9 +27,15 @@ November 2011 recorded the highest full-month net value (£1.462m), compared wit
 
 The recent-repeat segment (purchased within 90 days, at least three sales invoices) includes 1,725 customers; 285 lapsed repeat customers are a candidate group for a measured reactivation experiment. These are rules-based descriptive segments, not ML predictions, and profitability is unknown.
 
-## Explore and reproduce
+## Power BI report
 
-- Download and open [dashboard.html](dashboard.html) locally for monthly filters, country drill-down and CSV export. GitHub does not execute HTML previews.
+Download [RetailPerformance.pbit](RetailPerformance.pbit) using **Download raw file** and open it in Power BI Desktop on Windows. Load the report, then save a local copy as a PBIX. The template includes the query definitions and a snapshot of the SQL results. No database credentials are needed.
+
+- **Trading** shows net transaction value, gross sales, invoice count and negative-line value. Select a market and period. Use *Complete months* to exclude December 2011.
+- **Customer segments** shows buyer counts and spend for four groups. Choose *Lapsed* and *Repeat* to inspect the 285 buyers who could be considered for a reactivation pilot.
+
+## Running the analysis
+
 - [BI model and DAX measures](BI_model.md), [SQL](queries.sql), [country-month fact](country_month.csv), [segment summary](customer_segments.csv), [data audit and hash](source_manifest.json).
 - Python 3.12; the rebuild fetches the source archive (22.6 MB) or takes --raw-dir containing retail.zip.
 
@@ -40,7 +48,9 @@ python -m unittest -v
 sqlite3 analytics.sqlite < queries.sql
 ```
 
-Four automated tests passed locally; all four SQL statements executed. No native Power BI .pbix is claimed.
+[build_report.py](build_report.py) loads the analytical CSVs into SQLite, runs [report.sql](report.sql) and packages the results in Power Query. Desktop refresh reloads this snapshot. To update the report after changing the analysis, install [pbi-tools Core 1.2.0](https://pbi.tools/) and run `python build_report.py` with `pbi-tools.core` on PATH or specify its path with `--compiler`.
+
+`python build_report.py --check` compares the template data with the SQL views and checks the page order, layout bounds and visual field references. These checks run without Power BI Desktop. Rendering and DAX results still need verification in Desktop.
 
 ## Analytical design
 
